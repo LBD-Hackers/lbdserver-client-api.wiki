@@ -57,11 +57,11 @@ Use the library @inrupt/solid-client-authn-browser (`npm i @inrupt/solid-client-
 # Functionality
 The [documentation](https://lbd-hackers.github.io/lbdserver-client-api/index.html) provides information on the following classes and their methods: 
 
-* LbdService
-* LbdProject
-* LbdDataset
-* LbdDistribution
-* LbdConcept
+* [LbdService](https://lbd-hackers.github.io/lbdserver-client-api/classes/LbdService.LbdService-1.html)
+* [LbdProject](https://lbd-hackers.github.io/lbdserver-client-api/classes/LbdProject.LbdProject-1.html)
+* [LbdDataset](https://lbd-hackers.github.io/lbdserver-client-api/classes/LbdDataset.LbdDataset-1.html)
+* [LbdDistribution](https://lbd-hackers.github.io/lbdserver-client-api/classes/LbdDistribution.LbdDistribution-1.html)
+* [LbdConcept](https://lbd-hackers.github.io/lbdserver-client-api/classes/LbdConcept.LbdConcept-1.html)
 
 Example code can be found in the 'tests' folder of this repository, more specifically [here](https://github.com/LBD-Hackers/lbdserver-client-api/blob/main/tests/simulation.spec.ts). To test if everything works according to plan, simply run `npm run test`. This simulation makes use of some [demo data](https://github.com/LBD-Hackers/lbdserver-client-api/tree/main/tests/artifacts), which is organised in [this configuration file](https://github.com/LBD-Hackers/lbdserver-client-api/blob/main/configuration.ts). The simulation is not a real test of the API, however. If you need to simulate a federated AEC project, you can replace the configuration.
 
