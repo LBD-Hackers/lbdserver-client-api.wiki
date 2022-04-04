@@ -12,6 +12,8 @@ However, using the Solid ecosystem and the Semantic Web technologies it relies u
 # Breakdown structure of an LBDserver project
 A core concept in the LBDserver is the "Aggregator". LBDserver aggregators are basically (LDP Containers)[https://www.w3.org/TR/ldp/], just like any other 'folder' on a Solid Pod. However, an aggregator may also contain resources that are not physically located on the Pod, in other words, it points to resources of other stakeholders, thereby allowing a client to easily discover relevant resources on the Web. An LBDserver project is thus an aggregation of the local contributions of every stakeholder for this specific project. Projects themselves can also be aggregated, according to a specific parameter. E.g. a rather obvious aggregator is the "LBDserver project registry" on each Pod, containing all project contributions of this office. However, other aggregators may exist independently on the Web, e.g. grouping all public buildings in a municipality. A 'higher-level' aggregator may then again aggregate these aggregators, for example to allow discovery of all public buildings in the entire region. Or all libraries, or ...
 
+![aggregators1](https://raw.githubusercontent.com/LBD-Hackers/lbdserver-client-api/main/wiki/aggregators1.png)
+
 The aforementioned LBDserver project registry can be discovered from the WebID of the office, by following the property 'lbds:hasProjectRegistry'. From there on, 'subcontainers' exist that correspond with the projects themselves. 
 
 ```
@@ -68,8 +70,10 @@ Data interoperability in the AEC industry is a widely researched topic. Open dat
 
 However, to describe everything using RDF is desirable nor feasible. Apart from the fact that the industry's main BIM authoring tools still follow a file-based paradigm, there is no benefit in describing some (binary) information like photographs or point clouds using RDF. As the LBDserver aims to be a generic platform for federated building data, it cannot make any assumptions about the data type of the resources is bundles. Nevertheless, we want to be able to semantically connect sub-document identifiers of various nature: IFC GUIDs, URLs and URIs (RDF), CSV cells, sub-image pixel zones etc. This requirement should not only hold within the local project, but for all project data on the Web. To accomplish this, the LBDserver Reference Registry keeps track of which identifiers (with accompanying datasets and registries) are linked. This registry is inspired by the 'Linkset' part of the Information Container for Linked Document Delivery (ICDD, ISO 21597), but adapted to a federated LDP + DCAT context.
 
+![concept1](https://raw.githubusercontent.com/LBD-Hackers/lbdserver-client-api/main/wiki/concept1.png)
+
 An LBDserver 'Concept' is the abstract notion of anything that one might want to describe in the multi-model-based digital Twin. A Concept is never directly enriched, but it gets its 'meaning' via the representations in the heterogeneous datasets present in the project. Concepts in one Reference Registry can be aligned with concepts in the Reference Registries of other stakeholders' partial projects, using [owl:sameAs](http://www.w3.org/2002/07/owl#). This means that all URL-based identifiers in RDF-based resources effectively become 'co-references' of the same thing (reasoning required), but also non-RDF identifiers. For everything we might want to talk about in the federated project, concepts can thus be created in an asynchronous way by several stakeholders. Whenever it is found that a concept is effectively the same as another concept, registered by someone else, a bi-directional link can be created, to establish a graph of references for this concept.
 
-
+![concept2](https://raw.githubusercontent.com/LBD-Hackers/lbdserver-client-api/main/wiki/concept2.png)
 
 
