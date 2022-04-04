@@ -1,5 +1,5 @@
 # The LBDserver client API
-This repository contains the code for the [npm module](https://www.npmjs.com/package/lbdserver-client-api) for high-level interactions with LBDserver projects. Module specific documentation can be found [here](https://lbd-hackers.github.io/lbdserver-client-api/). This Wiki shows some examples for using the provided classes and methods in your own projects. 
+This repository contains the code for the [npm module](https://www.npmjs.com/package/lbdserver-client-api) for high-level interactions with LBDserver projects. Module specific documentation can be found [here](https://lbd-hackers.github.io/lbdserver-client-api/), which is the main information source for the LBDserver client API.
 
 ## General 
 ### Installation
@@ -46,25 +46,59 @@ async function authenticate(creds) {
     console.log(session.info.webId);
 }
 
-authenticate(credentials)
+authenticate(credentials);
 ```
 
 #### Session: Browser environment
 Use the library @inrupt/solid-client-authn-browser (`npm i @inrupt/solid-client-authn-browser`) and follow the instructions [here](https://docs.inrupt.com/developer-tools/javascript/client-libraries/authentication/). Make sure to include the WebPack polyfills listed [here](https://www.npmjs.com/package/@inrupt/solid-client-authn-browser). If you created a React app using `create-react-app` then you need to run `npm run eject` to make the Webpack configuration files visible in your code repository. An example Webpack config is given in [The LBDserver front-end template](https://github.com/LBD-Hackers/lbdserver-api-demo-react/blob/main/config/webpack.common.js). The front-end authentication logic can also be found in that repository, more specifically [here](https://github.com/LBD-Hackers/lbdserver-api-demo-react/tree/main/src/components/login).
 
+
+
 # Functionality
-## LbdService
+The [documentation](https://lbd-hackers.github.io/lbdserver-client-api/index.html) provides information on the following classes and their methods: 
 
+* LbdService
+* LbdProject
+* LbdDataset
+* LbdDistribution
+* LbdConcept
 
-## LbdProject
+Example code can be found in the 'tests' folder of this repository, more specifically [here](https://github.com/LBD-Hackers/lbdserver-client-api/blob/main/tests/simulation.spec.ts). To test if everything works according to plan, simply run `npm run test`. This simulation makes use of some [demo data](https://github.com/LBD-Hackers/lbdserver-client-api/tree/main/tests/artifacts), which is organised in [this configuration file](https://github.com/LBD-Hackers/lbdserver-client-api/blob/main/configuration.ts). The simulation is not a real test of the API, however. If you need to simulate a federated AEC project, you can replace the configuration.
 
+```
+import {v4} from 'uuid';
 
-## LbdDataset
+export default configuration = {
+  projectId: v4(),
+  stakeholders: [
+    {
+      webId: "http://localhost:5000/office1/profile/card#me",
+      credentials: {
+        "refreshToken" : "PXSVEL00GVCpVwspP4W9LruBsaegWQ8vdQ6bYwr-fRH",
+        "clientId"     : "qU-yMZYUCWBAdJ1KKiSmj",
+        "clientSecret" : "qk_xuRSDow2KSYbPy9-52p54FUwFCNIwcRMlGu21kDuJ3LGZwEM01ROEe2t81TcNCb5iZ14iMqptBDekz3L1SQ",
+        "oidcIssuer"   : "http://localhost:5000/",
+      },
+      data: [
+        {
+          path: "./tests/artifacts/duplex.gltf",
+          metadata: {
+            [RDFS.label]: "geometry",
+            [RDFS.comment]: "This is the geometry of the duplex project",
+          },
+          contentType: "model/gltf+json",
+          align: {
+            "0ac53fb9-babd-4a7c-a2fa-c8cd698d70ff": {
+              identifiers: ["2O2Fr$t4X7Zf8NOew3FLKI"],
+            },
+          },
+        }
+      ],
+    }
+  ],
+};
+```
 
-
-## LbdDistribution
-
-
-## LbdConcept
+This configuration contains a list of the participating stakeholders and the datasets their Pods/project repository needs to contain. Alignment of concepts happens via UUID here. The concepts to align are in the test example restricted to one. Real project alignments, of course, will most likely consist of thousands of identifiers to match. To define matching algorithms is outside the scope of the LBDserver. One basic method, i.e., to align glTF and Turtle (RDF) resources originating from the same IFC file, is described [here](https://pure.tue.nl/ws/files/163377646/5FMA_paper_34_final.pdf). The example resources used in this Wiki and in the simulation script (duplex) are suitable to do this kind of resource alignment. 
 
 
