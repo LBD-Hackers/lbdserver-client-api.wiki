@@ -1,0 +1,1 @@
+You may find a template for a front-end application working on the LBDserver datastructure [here](https://github.com/LBD-Hackers/lbdserver-api-demo-react). 
