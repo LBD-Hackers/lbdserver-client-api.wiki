@@ -1,7 +1,6 @@
-# The LBDserver client API
 This repository contains the code for the [npm module](https://www.npmjs.com/package/lbdserver-client-api) for high-level interactions with LBDserver projects. Module specific documentation can be found [here](https://lbd-hackers.github.io/lbdserver-client-api/), which is the main information source for the LBDserver client API.
 
-## General 
+# General 
 ### Installation
 Install the lbdserver-client-api module with the following command: `npm i lbdserver-client-api`
 
