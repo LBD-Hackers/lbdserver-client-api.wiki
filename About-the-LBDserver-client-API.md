@@ -100,4 +100,27 @@ export default configuration = {
 
 This configuration contains a list of the participating stakeholders and the datasets their Pods/project repository needs to contain. Alignment of concepts happens via UUID here. The concepts to align are in the test example restricted to one. Real project alignments, of course, will most likely consist of thousands of identifiers to match. To define matching algorithms is outside the scope of the LBDserver. One basic method, i.e., to align glTF and Turtle (RDF) resources originating from the same IFC file, is described [here](https://pure.tue.nl/ws/files/163377646/5FMA_paper_34_final.pdf). The example resources used in this Wiki and in the simulation script (duplex) are suitable to do this kind of resource alignment. 
 
+# Basic functionality
+Some NodeJS scripts can be found [here](https://github.com/LBD-Hackers/lbdserver-client-api/tree/experimental/scripts).
+
+## Create a project 
+```
+import {LbdProject, LbdService} from 'lbdserver-client-api'
+
+async function createProject(session, projectName) {
+            const myService = new LbdService(session)
+
+            // find where your LBDserver projects are allocated (if non-existing: create one)
+            let aggregator = await myService.getProjectRegistry(session.info.webId)
+            if (!aggregator) aggregator = await myService.createProjectRegistry()
+
+            const accessPoint = aggregator + projectName
+            const myProject = new LbdProject(session, accessPoint)
+            await myProject.create([], {[RDFS.label]: projectName}, true)
+            return myProject
+}
+```
+
+
+
 
